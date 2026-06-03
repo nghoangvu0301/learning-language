@@ -51,8 +51,8 @@ A full-stack web application for learning English and Chinese vocabulary with in
 - PHP 8.2+
 - Composer
 - MySQL 8.0+
-- Node.js & npm (for frontend assets)
-- Redis (optional, for caching)
+- Vite / Laravel Mix (để biên dịch các asset CSS/JS nếu có)
+- Redis (Tùy chọn, dùng cho Caching/Queue)
 
 ## Installation
 
