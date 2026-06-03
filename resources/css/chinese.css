@@ -1,0 +1,266 @@
+/* ─── Chinese Module Styles ───────────────────
+   Thay thế inline !important trong Chinese blades
+   Sử dụng CSS variables + class-based styles
+   ─────────────────────────────────────────── */
+
+/* Chinese Red Theme (override exercise.css) */
+.chinese-mode {
+    --chinese-accent: #f87171;
+    --chinese-accent-border: rgba(248, 113, 113, 0.6);
+    --chinese-bg-dark: #172030;
+    --chinese-bg-card: #1e293b;
+    --chinese-bg-input: #0f172a;
+    --chinese-bg-table: #253045;
+    --chinese-text: #f8fafc;
+    --chinese-text-muted: #94a3b8;
+    --chinese-correct: #10b981;
+    --chinese-wrong: #ef4444;
+    --chinese-button-gradient: linear-gradient(135deg, #f87171, #fb923c);
+}
+
+/* ─── Chinese Exercise Boxes ───────────────── */
+.chinese-mode .exercise-options-header,
+.chinese-mode .exercise-detail-header,
+.chinese-mode .chinese-header-box {
+    background: var(--chinese-bg-dark);
+    border: 1px solid var(--chinese-accent-border);
+    border-radius: 1rem;
+    box-shadow: none;
+}
+
+.chinese-mode .exercise-options-body,
+.chinese-mode .chinese-body-box {
+    background: var(--chinese-bg-card);
+    border: 1px solid var(--chinese-accent-border);
+    border-radius: 1.25rem;
+    box-shadow: none;
+}
+
+/* ─── Dot Navigator ───────────────────────── */
+.chinese-mode .exercise-dot {
+    background: var(--chinese-bg-card);
+    border-color: var(--chinese-accent-border);
+    color: var(--chinese-text-muted);
+}
+
+.chinese-mode .exercise-dot-active,
+.chinese-mode .exercise-dot-answered {
+    background: var(--chinese-button-gradient);
+    border-color: var(--chinese-accent);
+    color: white;
+    box-shadow: none;
+}
+
+/* ─── Progress Bar ────────────────────────── */
+.chinese-mode .exercise-progress-bar-bg {
+    background: var(--chinese-bg-card);
+    border: 1px solid var(--chinese-accent-border);
+}
+
+.chinese-mode .exercise-progress-bar-fill {
+    background: var(--chinese-button-gradient);
+}
+
+/* ─── Buttons ──────────────────────────────── */
+.chinese-mode .exercise-run-blue-btn {
+    background: var(--chinese-button-gradient);
+    border-color: var(--chinese-accent);
+}
+
+.chinese-mode .exercise-control-btn {
+    background: var(--chinese-bg-card);
+    border-color: rgba(148, 163, 184, 0.8);
+    color: #e2e8f0;
+}
+
+.chinese-mode .exercise-control-btn:hover {
+    background: #334155;
+    border-color: rgba(148, 163, 184, 1);
+}
+
+/* ─── MCQ Options ──────────────────────────── */
+.chinese-mode .mcq-option {
+    background: var(--chinese-bg-input);
+    border-color: var(--chinese-accent-border);
+    color: var(--chinese-text);
+    box-shadow: none;
+}
+
+.chinese-mode .mcq-option:hover,
+.chinese-mode .mcq-option:focus-within {
+    background: var(--chinese-bg-card);
+    border-color: var(--chinese-accent);
+    box-shadow: none;
+}
+
+.chinese-mode .mcq-option.selected {
+    background: var(--chinese-bg-card);
+    border-color: var(--chinese-accent);
+    box-shadow: none;
+}
+
+.chinese-mode .mcq-option.correct {
+    background: #064e3b;
+    border-color: var(--chinese-correct);
+}
+
+.chinese-mode .mcq-option.incorrect {
+    background: #7f1d1d;
+    border-color: var(--chinese-wrong);
+}
+
+.chinese-mode .mcq-option.dimmed {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.chinese-mode .mcq-option-label {
+    background: var(--chinese-bg-input);
+    border: 1px solid var(--chinese-accent-border);
+    color: var(--chinese-text);
+}
+
+/* ─── Fill Input ────────────────────────────── */
+.chinese-mode .exercise-fill-input {
+    background: var(--chinese-bg-input);
+    border-color: var(--chinese-accent);
+    color: var(--chinese-text);
+    box-shadow: none;
+}
+
+.chinese-mode .exercise-fill-input:focus {
+    border-color: #fb7185;
+    box-shadow: none;
+    background: var(--chinese-bg-input);
+}
+
+/* ─── Detail & History Items ───────────────── */
+.chinese-mode .exercise-detail-header {
+    background: var(--chinese-bg-dark);
+    border-color: var(--chinese-accent-border);
+}
+
+.chinese-mode .detail-item {
+    background: var(--chinese-bg-card);
+    border-color: var(--chinese-accent-border);
+    box-shadow: none;
+}
+
+.chinese-mode .detail-item:hover {
+    box-shadow: none;
+    background: #2d3a4f;
+    border-color: rgba(248, 113, 113, 0.8);
+}
+
+.chinese-mode .detail-answer-dark {
+    background: var(--chinese-bg-input);
+}
+
+.chinese-mode .history-session-item {
+    background: var(--chinese-bg-card);
+    border-color: var(--chinese-accent-border);
+    box-shadow: none;
+}
+
+.chinese-mode .history-session-item:hover {
+    border-color: rgba(248, 113, 113, 0.8);
+    background: #2d3a4f;
+    box-shadow: none;
+}
+
+/* ─── Custom Scrollbar ──────────────────────── */
+.chinese-mode .custom-scrollbar::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+}
+
+.chinese-mode .custom-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ─── Answer Sticker ────────────────────────── */
+.chinese-mode .answer-sticker {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 10;
+    border: 2px solid #fff;
+    animation: chinesePopIn 0.3s ease-out;
+}
+
+.chinese-mode .sticker-correct {
+    background: linear-gradient(135deg, var(--chinese-correct), #059669);
+    color: #fff;
+}
+
+.chinese-mode .sticker-incorrect {
+    background: linear-gradient(135deg, var(--chinese-wrong), #dc2626);
+    color: #fff;
+}
+
+@keyframes chinesePopIn {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    60% { transform: scale(1.2) rotate(10deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ─── Exercise Options Surface ──────────────── */
+.chinese-mode .exercise-options-surface {
+    --exercise-accent: #f87171;
+    --exercise-accent-soft: #334155;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.chinese-mode .exercise-options-surface select,
+.chinese-mode .exercise-options-surface div[class*="from-amber-50"],
+.chinese-mode .exercise-options-surface label[class*="bg-purple-50"] {
+    background: var(--chinese-bg-dark);
+    border-color: rgba(51, 65, 85, 0.9);
+    box-shadow: none;
+}
+
+/* ─── Chinese Listening ─────────────────────── */
+.chinese-mode .listening-marked-word {
+    background-color: #fef3c7;
+    border-radius: 4px;
+    padding: 0 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* ─── Chinese Vocab Table ───────────────────── */
+.chinese-mode .chinese-table-header {
+    background-color: var(--chinese-bg-table);
+}
+
+.chinese-mode .chinese-table-row-even {
+    background-color: rgba(30, 41, 59, 0.3);
+}
+
+.chinese-mode .chinese-table-row-hover:hover {
+    background-color: var(--chinese-bg-table);
+}
+
+/* ─── Loading Spinner ───────────────────────── */
+.chinese-mode .spinner-chinese {
+    border-color: #334155;
+    border-top-color: var(--chinese-accent);
+}
+
+/* ─── Pagination ────────────────────────────── */
+.chinese-mode .btn-page {
+    background-color: var(--chinese-bg-table);
+    color: #cbd5e1;
+    border: 1px solid #334155;
+}
