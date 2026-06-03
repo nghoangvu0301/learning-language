@@ -1,4 +1,4 @@
-# Tiếng Anh App
+web learning language
 
 A full-stack web application for learning English and Chinese vocabulary with interactive exercises, writing practice, and listening lessons.
 
